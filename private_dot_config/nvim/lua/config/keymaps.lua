@@ -72,3 +72,7 @@ end, { desc = "close current floating terminal" })
 
 -- normal mode: press <leader>ts to view and pick from active terminals
 vim.keymap.set("n", "<leader>ts", "<cmd>TermSelect<cr>", { desc = "select active terminal" })
+vim.keymap.set({ "n", "i" }, "<C-f>", function()
+  vim.cmd("stopinsert")
+  Snacks.picker.grep()
+end)

@@ -21,36 +21,33 @@ Host mhdc-grafana
 
 Host mhdc-uat
   User deployer
-  Hostname 103.59.160.139
-  IdentityFile ~/.ssh/irwan@andriawan.com
+  Hostname 165.22.102.18
   ServerAliveInterval 30
-Host mhdc-prod
-  User deployer
-  Port 2280
-  Hostname 68.183.236.80
-  IdentityFile ~/.ssh/irwan@andriawan.com
-  ServerAliveInterval 30
-
-Host dev_anaonline
-  IdentityFile ~/.ssh/irwan@andriawan.com
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host persis_dev_anaonline
   HostName 178.128.80.186
   user deployer
   ServerAliveInterval 60
   ServerAliveCountMax 5
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
 
-Host prod_anaonline
+Host persis_prod_anaonline
   HostName 128.199.127.184 
   user deployer
-  IdentityFile ~/.ssh/irwan@andriawan.com
   ServerAliveInterval 60
   ServerAliveCountMax 5
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
 
-Host db_anaonline
+Host persis_db_anaonline
   HostName 206.189.81.238
-  IdentityFile ~/.ssh/irwan@andriawan.com
   user deployer
   ServerAliveInterval 60
   ServerAliveCountMax 5
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
 Host gitlab.com
  IdentityFile /home/andriawan/.ssh/id_rsa_1789183819
  PreferredAuthentications publickey
@@ -60,17 +57,17 @@ Host github.com
  PreferredAuthentications publickey
  ServerAliveInterval 30
 
-Host mhdc-prod3    #Added by lazyssh
+Host mhdc-main-prod3    #Added by lazyssh
     HostName 103.94.239.82
     User deployer
     Port 22
     IdentityFile ~/.ssh/irwan@andriawan.com
-Host biznet-fe-prod    #Added by lazyssh
+Host mhdc-biznet-fe-prod    #Added by lazyssh
     HostName 103.94.239.17
     User deployer
     Port 22
     IdentityFile ~/.ssh/irwan@andriawan.com
-Host new-mnet-dev    #Added by lazyssh
+Host mhdc-new-mnet-dev    #Added by lazyssh
     HostName 103.31.204.189
     User deployer
     Port 22
@@ -85,5 +82,60 @@ Host rodadua
 Host baznasjabar    #Added by lazyssh
     HostName 10.10.1.110
     User baznasjabar
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host mhdc-main-prod2    #Added by lazyssh
+    HostName 103.129.148.77
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host fail-Dev-Medis-Apps    #Added by lazyssh
+    HostName 165.22.246.205
+    User mhdcdev
+    Port 22
+    IdentityFile ~/.ssh/id_rsa_1789183420
+Host mhdc-biznet-uat    #Added by lazyssh
+    HostName 103.125.181.102
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host order-mhdc-dev    #Added by lazyssh
+    HostName 103.125.181.167
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host mnet-db-prod    #Added by lazyssh
+    HostName 103.94.239.202
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host inventory-app    #Added by lazyssh
+    HostName 103.129.149.63
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host MHDC-Learning    #Added by lazyssh
+    HostName 103.125.181.115
+    User mhdclearning
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host new-mnet    #Added by lazyssh
+    HostName 103.31.205.70
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host new-mnet-prod    #Added by lazyssh
+    HostName 116.206.197.50
+    User deployer
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host website-mhdc    #Added by lazyssh
+    HostName 103.129.149.36
+    User hendi
+    Port 22
+    IdentityFile ~/.ssh/irwan@andriawan.com
+Host portal-mhdc-prod    #Added by lazyssh
+    HostName 103.129.148.124
+    User deployer
     Port 22
     IdentityFile ~/.ssh/irwan@andriawan.com
