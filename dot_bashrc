@@ -152,3 +152,4 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/home/andriawan/.local/bin:$PATH"
+export PATH="$PATH:$(go env GOPATH)/bin"

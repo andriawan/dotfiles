@@ -14,6 +14,13 @@ return {
           filetypes = { "kotlin" },
           root_markers = { "settings.gradle.kts", "settings.gradle", ".git" },
         },
+        jdtls = {
+          settings = {
+            java = {
+              format = { enabled = false },
+            },
+          },
+        },
       },
     },
   },
