@@ -76,3 +76,6 @@ vim.keymap.set({ "n", "i" }, "<C-f>", function()
   vim.cmd("stopinsert")
   Snacks.picker.grep()
 end)
+
+vim.keymap.set("i", "jj", "<Esc>", { desc = "Exit insert mode with jj" })
+vim.keymap.set("t", "jj", [[<C-\><C-n>]], { desc = "Exit terminal mode with jj" })
