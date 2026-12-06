@@ -152,3 +152,5 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 . "$HOME/.atuin/bin/env"
 
 eval "$(atuin init zsh)"
+export PATH="$HOME/.cargo/bin:$PATH"
+eval "$(zoxide init --cmd cd zsh)"

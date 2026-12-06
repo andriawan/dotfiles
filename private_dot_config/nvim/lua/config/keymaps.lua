@@ -23,7 +23,8 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.keymap.set("n", "<C-p>", "<leader>fr", { remap = true })
+vim.keymap.set("n", "<C-p>", "<leader>fF", { remap = true })
+vim.keymap.set("n", "fj", "<leader>sC", { remap = true })
 vim.keymap.set("n", "<C-S-o>", "<leader>ss", { remap = true })
 vim.keymap.set("n", "<C-2>", ":enew | terminal<CR>", { desc = "Open terminal in new buffer" })
 vim.keymap.set("n", "<c-n>", ":enew<cr>", { desc = "new empty buffer" })
@@ -72,10 +73,15 @@ end, { desc = "close current floating terminal" })
 
 -- normal mode: press <leader>ts to view and pick from active terminals
 vim.keymap.set("n", "<leader>ts", "<cmd>TermSelect<cr>", { desc = "select active terminal" })
-vim.keymap.set({ "n", "i" }, "<C-f>", function()
+vim.keymap.set({ "n", "i" }, "ff", function()
   vim.cmd("stopinsert")
-  Snacks.picker.grep()
+  Snacks.picker.grep_buffers()
 end)
+
+-- Search words across all project files with Ctrl+Shift+f
+vim.keymap.set("n", "fd", function()
+  Snacks.picker.grep()
+end, { desc = "Grep Project Files" })
 
 vim.keymap.set("i", "jj", "<Esc>", { desc = "Exit insert mode with jj" })
 vim.keymap.set("t", "jj", [[<C-\><C-n>]], { desc = "Exit terminal mode with jj" })
