@@ -160,3 +160,6 @@ export PATH="$HOME/.cargo/bin:$PATH"
 eval "$(zoxide init --cmd cd zsh)"
 eval "$(starship init zsh)"
 export PATH="$HOME/.cargo/bin:$PATH"
+git config --global delta.side-by-side true
+git config --global delta.line-numbers true
+export PAGER=delta

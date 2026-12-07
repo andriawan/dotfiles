@@ -28,7 +28,10 @@ vim.keymap.set("n", "fj", "<leader>sC", { remap = true })
 vim.keymap.set("n", "<C-S-o>", "<leader>ss", { remap = true })
 vim.keymap.set("n", "<C-2>", ":enew | terminal<CR>", { desc = "Open terminal in new buffer" })
 vim.keymap.set("n", "<c-n>", ":enew<cr>", { desc = "new empty buffer" })
+vim.keymap.set("t", "hh", [[<C-\><C-n><cmd>ToggleTerm<CR>]], { desc = "Toggle terminal" })
 vim.keymap.set("t", "<C-w>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.keymap.set("n", "hh", "<cmd>ToggleTerm<CR>", { desc = "Toggle terminal" })
+vim.keymap.set({ "n", "t" }, "hj", "<C-/>", { remap = true, desc = "Alias for Ctrl+/" })
 
 vim.keymap.set("n", "<leader>tn", function()
   vim.cmd("tabnew | terminal")
@@ -39,13 +42,10 @@ vim.keymap.set("n", "<leader>rd", function()
 end, { desc = "Run npm run dev" })
 
 -- Replaces your current mapping but injects "direction=float" dynamically
-vim.keymap.set("n", "<C-\\>", function()
-  local count = vim.v.count > 0 and vim.v.count or 1
-  vim.cmd(count .. "ToggleTerm direction=tab")
-end, { desc = "Toggle Floating Terminal with Count" })
-
--- Terminal Mode fallback to exit cleanly
-vim.keymap.set("t", "<C-\\>", "<C-\\><C-n><Cmd>ToggleTerm<CR>", { desc = "Toggle Floating Terminal" })
+-- vim.keymap.set({ "n", "t" }, "hh", function()
+--   local count = vim.v.count > 0 and vim.v.count or 1
+--   vim.cmd(count .. "ToggleTerm direction=tab")
+-- end, { desc = "Toggle Floating Terminal with Count" })
 
 -- Normal Mode: Press <leader>tn to create a named floating terminal
 vim.keymap.set("n", "<leader>tn", function()
@@ -66,10 +66,10 @@ vim.keymap.set("n", "<leader>tn", function()
 end, { desc = "create named float terminal" })
 
 -- terminal mode: standard toggle-to-close handler for named terminals
-vim.keymap.set("t", "<c-\\>", function()
-  local id = vim.b.toggle_number or 1
-  vim.cmd(id .. "toggleterm")
-end, { desc = "close current floating terminal" })
+-- vim.keymap.set("t", "hh", function()
+--   local id = vim.b.toggle_number or 1
+--   vim.cmd(id .. "toggleterm")
+-- end, { desc = "close current floating terminal" })
 
 -- normal mode: press <leader>ts to view and pick from active terminals
 vim.keymap.set("n", "<leader>ts", "<cmd>TermSelect<cr>", { desc = "select active terminal" })
